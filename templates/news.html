@@ -1,0 +1,54 @@
+{% extends 'default.html' %}
+
+{% load custom_tags %}
+{% load custom_filters %}
+{% load cache %}
+{% load i18n %}
+
+{% block title %}
+{% trans "Post" %}
+{% endblock title %}
+
+{% block content %}
+{% cache 300 news_cache request.get_full_path %}
+<h1>{% trans "All news" %}</h1>
+<!-- Исправляем: используем page_obj.paginator.count вместо posts|length -->
+<p>{% trans "Total news" %}: {{ page_obj.paginator.count }}</p>
+    <hr>
+    <!-- Исправляем: проверяем page_obj вместо posts -->
+    {% if page_obj %}
+        <table>
+            <tr>
+                <td>{% trans "Title" %}</td>
+                <td>{% trans "Date of publication" %}</td>
+                <td>{% trans "Text" %}</td>
+                <td>{% trans "Category" %}</td>
+            </tr>
+            <!-- Исправляем: используем page_obj вместо posts -->
+            {% for post in page_obj %}
+            <tr>
+                <td>{{ post.title }}</td>
+                <td>{{ post.created_at }}</td>
+                <td>{{ post.text|truncatewords:20|censor_text }}</td>
+                <td>
+                    {% for category in post.categories.all %}
+                    <a href="{% url 'news:category_detail' pk=category.id %}"
+                       class="category-link {% if user.is_authenticated and user in category.subscribers.all %}subscribed{% endif %}"
+                       title="{% if user.is_authenticated and user in category.subscribers.all %}{% trans 'You are subscribed. Click to unsubscribe' %}{% else %}{% trans 'Subscribe to a category' %}{% endif %}">
+                        {{ category.name }}
+                    </a>
+                    {% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        {% trans "Without categories" %}
+                    {% endfor %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <h2>{% trans "There is no news!" %}</h2>
+    {% endif %}
+{% endcache %}
+
+<!-- Удаляем старую пагинацию из content блока, так как она уже есть в default.html -->
+{% endblock content %}

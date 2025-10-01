@@ -1,0 +1,30 @@
+{% extends 'default.html' %}
+
+{% load custom_filters %}
+{% load cache %}
+{% load i18n %}
+
+{% block title %}
+{% trans "Post" %}
+{% endblock title %}
+
+{% block content %}
+{% cache 300 new_cache request.get_full_path %}
+    {% if post %}
+        <table>
+            <tr>
+                <td>{% trans "Title" %}</td>
+                <td>{% trans "Date of publication" %}</td>
+                <td>{% trans "Text" %}</td>
+            </tr>
+            <tr>
+                <td>{{ post.title }}</td>
+                <td>{{ post.created_at|date:'d M Y'  }}</td>
+                <td>{{ post.text|censor_text }}</td>
+            </tr>
+        </table>
+    {% else %}
+        <h2>{% trans "There is no such news" %}</h2>
+    {% endif %}
+{% endblock content %}
+{% endcache %}

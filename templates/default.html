@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+{% load i18n static tz %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>{% trans "Bare - Start Bootstrap Template" %}</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
+
+    <!-- Если сейчас больше чем 19 или же меньше 7, то выводим тёмную тему, иначе выводим светлую -->
+    <style>
+        body {
+            background-color:
+            {% if current_time %}
+                {% if current_time.hour >= 19 or current_time.hour <= 7 %}
+                    #2c3e50
+                {% else %}
+                    #ecf0f1
+                {% endif %}
+            {% else %}
+                #ecf0f1
+            {% endif %};
+            color:
+            {% if current_time %}
+                {% if current_time.hour >= 19 or current_time.hour <= 7 %}
+                    #ecf0f1
+                {% else %}
+                    #2c3e50
+                {% endif %}
+            {% else %}
+                #2c3e50
+            {% endif %};
+        }
+
+        .navbar-dark.bg-dark {
+            background-color: #2c3e50 !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark static-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">{% trans "Django flatpages" %}</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse"
+                    data-target="#navbarResponsive"
+                    aria-controls="navbarResponsive" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">
+                            {% trans "Home" %}
+                            <span class="sr-only">({% trans "current" %})</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about/">{% trans "About" %}</a>
+                    </li>
+                    <li class="nav-item">
+                       <a class="nav-link" href="/third/">{% trans "Third" %}</a>
+                    </li>
+                    <!-- Language switcher -->
+                    <li class="nav-item">
+                        <span class="nav-link">{% trans "Language" %}:</span>
+                    </li>
+                    {% get_current_language as CURRENT_LANGUAGE %}
+                    {% get_available_languages as LANGUAGES %}
+                    {% for code, name in LANGUAGES %}
+                    <li class="nav-item">
+                        <form action="{% url 'set_language' %}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                            <input type="hidden" name="language" value="{{ code }}">
+                            <button type="submit" class="btn btn-link nav-link {% if code == CURRENT_LANGUAGE %}active font-weight-bold{% endif %}">
+                                {{ name }}
+                            </button>
+                        </form>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Формы выбора часового пояса -->
+    <div class="container mt-3">
+        <div class="row">
+            <div class="col-md-6">
+                {% get_current_timezone as TIME_ZONE %}
+                <form action="" method="POST" class="form-inline">
+                    {% csrf_token %}
+                    <label for="timezone" class="mr-2">{% trans "Time zone" %}:</label>
+                    <select name="timezone" id="timezone" class="form-control form-control-sm mr-2">
+                        {% for tz in timezones %}
+                        <option value="{{ tz }}"{% if tz == TIME_ZONE %} selected{% endif %}>{{ tz }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-primary btn-sm">{% trans "Set" %}</button>
+                </form>
+            </div>
+            <div class="col-md-6 text-right">
+                <small class="text-muted">
+                    {% trans "Current time" %}:
+                    {% if current_time %}
+                        {{ current_time|timezone:TIME_ZONE|date:"DATETIME_FORMAT" }}
+                    {% else %}
+                        {% now "DATETIME_FORMAT" %}
+                    {% endif %}
+                    ({{ TIME_ZONE }})
+
+                    <!-- Индикатор темы -->
+                    {% if current_time %}
+                        {% if current_time.hour >= 19 or current_time.hour <= 7 %}
+                            - 🌙 {% trans "Night theme" %}
+                        {% else %}
+                            - ☀️ {% trans "Day theme" %}
+                        {% endif %}
+                    {% endif %}
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                {% block content %}
+                {% endblock content %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Пагинация -->
+    {% if page_obj %}
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-center">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page=1" aria-label="First">
+                                    <span aria-hidden="true">&laquo;&laquo;</span>
+                                </a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled">
+                                <span class="page-link">&laquo;&laquo;</span>
+                            </li>
+                            <li class="page-item disabled">
+                                <span class="page-link">&laquo;</span>
+                            </li>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                            {% if page_obj.number == num %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ num }}</span>
+                                </li>
+                            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}" aria-label="Last">
+                                    <span aria-hidden="true">&raquo;&raquo;</span>
+                                </a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled">
+                                <span class="page-link">&raquo;</span>
+                            </li>
+                            <li class="page-item disabled">
+                                <span class="page-link">&raquo;&raquo;</span>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                <p class="text-muted">
+                    {% blocktrans with number=page_obj.number num_pages=page_obj.paginator.num_pages %}
+                        Page {{ number }} of {{ num_pages }}
+                    {% endblocktrans %}
+                </p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if messages %}
+    <div class="container mt-3">
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</body>
+</html>

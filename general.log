@@ -1,0 +1,37 @@
+2025-09-07 03:49:24,776 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 03:53:35,547 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\news\views.py changed, reloading.
+2025-09-07 03:53:41,690 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 03:54:33,228 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\NewsPaper\urls.py changed, reloading.
+2025-09-07 03:54:38,179 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 03:54:57,198 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\NewsPaper\urls.py changed, reloading.
+2025-09-07 03:55:02,458 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 03:57:26,857 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\NewsPaper\settings.py changed, reloading.
+2025-09-07 04:10:07,672 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 04:10:14,509 INFO views Это INFO сообщение
+2025-09-07 04:10:14,509 WARNING views Это WARNING сообщение
+2025-09-07 04:10:14,510 ERROR views Это ERROR сообщение
+2025-09-07 04:15:00,302 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\NewsPaper\settings.py changed, reloading.
+2025-09-07 04:15:04,823 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 04:16:30,696 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\news\views.py changed, reloading.
+2025-09-07 04:16:40,201 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 04:18:13,327 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\NewsPaper\urls.py changed, reloading.
+2025-09-07 04:18:17,933 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 04:21:26,211 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\news\views.py changed, reloading.
+2025-09-07 04:21:30,370 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 04:23:21,327 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\NewsPaper\urls.py changed, reloading.
+2025-09-07 04:23:27,979 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 04:25:29,607 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\news\views.py changed, reloading.
+2025-09-07 04:25:34,105 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 04:25:51,551 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\NewsPaper\urls.py changed, reloading.
+2025-09-07 04:25:55,538 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 04:26:08,543 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\NewsPaper\urls.py changed, reloading.
+2025-09-07 04:26:12,508 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 04:28:07,485 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\NewsPaper\urls.py changed, reloading.
+2025-09-07 04:28:13,029 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 04:29:14,827 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\NewsPaper\urls.py changed, reloading.
+2025-09-07 04:29:20,169 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 04:29:58,517 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\NewsPaper\urls.py changed, reloading.
+2025-09-07 04:30:03,386 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 04:30:49,343 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\NewsPaper\urls.py changed, reloading.
+2025-09-07 04:30:57,139 INFO autoreload Watching for file changes with StatReloader
+2025-09-07 04:31:35,551 INFO autoreload C:\Users\user\PycharmProjects\NewsPortal\NewsPaper\NewsPaper\settings.py changed, reloading.

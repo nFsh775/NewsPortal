@@ -1,0 +1,10 @@
+Привет, {{ user.username }}!
+Новые статьи в ваших подписках за последнюю неделю:
+
+{% for post in posts %}
+{{ post.title }}
+  Категории: {% for category in post.categories.all %}{{ category.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+  Дата: {{ post.created_at|date:"d.m.Y H:i" }}
+  Ссылка: {{ site_url }}{% url 'news:post_detail' post.id %}
+  Краткое содержание: {{ post.text|truncatechars:100 }}
+{% endfor %}

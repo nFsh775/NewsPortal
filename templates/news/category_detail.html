@@ -1,0 +1,33 @@
+{% extends 'default.html' %}
+{% load i18n %}
+
+{% block content %}
+<h1>{{ category.name }}</h1>
+
+{% if user.is_authenticated %}
+    <form action="{% url 'news:subscribe' category_id=category.id %}" method="post">
+        {% csrf_token %}
+        {% if is_subscribed %}
+            <button type="submit" class="btn btn-danger">{% trans "Unsubscribe" %}</button>
+            <p>{% trans "You have subscribed to this category. New articles will be sent to your email." %}</p>
+        {% else %}
+            <button type="submit" class="btn btn-success">{% trans "Subscribe" %}</button>
+            <p>{% trans "Subscribe to this category to receive new articles by email." %}</p>
+        {% endif %}
+    </form>
+{% else %}
+    <p><a href="{% url 'login' %}?next={{ request.path }}">{% trans "Login" %}</a>, {% trans "to subscribe to this category." %}</p>
+{% endif %}
+
+<h2>{% trans "Recent articles:" %}</h2>
+<ul>
+    {% for post in category.posts.all|slice:":5" %}
+        <li>
+            <a href="{% url 'news:category_detail' pk=category.id %}">{{ post.title }}</a>
+            <small>{{ post.created_at|date:"d.m.Y" }}</small>
+        </li>
+    {% empty %}
+        <li>{% trans "There are no articles in this category yet" %}</li>
+    {% endfor %}
+</ul>
+{% endblock %}
