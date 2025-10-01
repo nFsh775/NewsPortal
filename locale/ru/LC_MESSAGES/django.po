@@ -1,0 +1,138 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-22 20:01+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+#: .\news\views.py:224
+#, python-format
+msgid "You have unsubscribed from the category %s"
+msgstr "Вы отписались от категории %s"
+
+#: .\news\views.py:227
+#, python-format
+msgid "You have subscribed to the category %s"
+msgstr "Вы подписались на категорию %s"
+
+#: .\templates\default.html:27
+msgid "Home"
+msgstr "Домой"
+
+#: .\templates\default.html:32
+msgid "About"
+msgstr "О нас"
+
+#: .\templates\default.html:35
+msgid "Third"
+msgstr "Третья"
+
+#: .\templates\default.html:39
+msgid "Language"
+msgstr "Язык"
+
+#: .\templates\new.html:8 .\templates\news.html:9
+#: .\templates\news\category_list.html:6 .\templates\search.html:8
+msgid "Post"
+msgstr "Пост"
+
+#: .\templates\new.html:16 .\templates\news.html:20
+#: .\templates\news\category_list.html:20 .\templates\search.html:23
+msgid "Title"
+msgstr "Заголовок"
+
+#: .\templates\new.html:17 .\templates\news.html:21
+#: .\templates\news\category_list.html:21 .\templates\search.html:24
+msgid "Date of publication"
+msgstr "Дата публикации"
+
+#: .\templates\new.html:18 .\templates\news.html:22
+#: .\templates\news\category_list.html:22 .\templates\search.html:25
+msgid "Text"
+msgstr "Текст"
+
+#: .\templates\new.html:27
+msgid "There is no such news"
+msgstr "Такой новости нет"
+
+#: .\templates\news.html:14 .\templates\news\category_list.html:10
+msgid "All news"
+msgstr "Все новости"
+
+#: .\templates\news.html:15 .\templates\news\category_list.html:11
+#: .\templates\search.html:17
+msgid "Total news"
+msgstr "Всего новостей"
+
+#: .\templates\news.html:23 .\templates\news\category_list.html:23
+msgid "Category"
+msgstr "Категория"
+
+#: .\templates\news.html:33
+msgid "You are subscribed. Click to unsubscribe"
+msgstr "Вы подписались. Клик для отписки"
+
+#: .\templates\news.html:33
+msgid "Subscribe to a category"
+msgstr "Подписаться на категорию"
+
+#: .\templates\news.html:38
+msgid "Without categories"
+msgstr "Без категории"
+
+#: .\templates\news.html:45 .\templates\news\category_list.html:41
+#: .\templates\search.html:36
+msgid "There is no news!"
+msgstr "Новостей нет!"
+
+#: .\templates\news\category_detail.html:11
+msgid "Unsubscribe"
+msgstr "Отписаться"
+
+#: .\templates\news\category_detail.html:12
+msgid ""
+"You have subscribed to this category. New articles will be sent to your "
+"email."
+msgstr "Вы подписаны на эту категорию. Новые статьи будут приходить вам на email."
+
+#: .\templates\news\category_detail.html:14
+msgid "Subscribe"
+msgstr "Подписаться"
+
+#: .\templates\news\category_detail.html:15
+msgid "Subscribe to this category to receive new articles by email."
+msgstr "Подписаться на эту категорию, чтобы получать новые статьи на email."
+
+#: .\templates\news\category_detail.html:19
+msgid "Login"
+msgstr "Войдите"
+
+#: .\templates\news\category_detail.html:19
+msgid "to subscribe to this category."
+msgstr "чтобы подписаться на эту категорию."
+
+#: .\templates\news\category_detail.html:22
+msgid "Recent articles:"
+msgstr "Последние статьи:"
+
+#: .\templates\news\category_detail.html:30
+msgid "There are no articles in this category yet"
+msgstr "Пока нет статей в этой категории"
+
+#: .\templates\search.html:12
+msgid "News search"
+msgstr "Поиск новостей"
